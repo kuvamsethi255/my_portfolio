@@ -1,10 +1,10 @@
 /* ==========================================================================
    Shared Portfolio Data Store (localStorage + Default Seed)
-   Populated from Kuvam Sethi's CV (infromation/kuvam cv final.pdf1.pdf)
+   Includes real assets from assets/assits/ and CV details
    ========================================================================== */
 
 window.PortfolioStore = (function () {
-  const STORAGE_KEY = "kuvam_portfolio_data_v2";
+  const STORAGE_KEY = "kuvam_portfolio_data_v3";
 
   const DEFAULT_DATA = {
     profile: {
@@ -27,23 +27,74 @@ window.PortfolioStore = (function () {
     projects: [
       {
         id: "pavix",
-        title: "Pavix — Navigation App Concept",
+        title: "Pavix — Navigation & Civic App",
         year: "2025",
         category: "product",
         format: "featured",
-        tags: ["UX/UI Design", "Figma", "Brand Identity"],
-        image: "assets/project-1.jpg",
+        tags: ["UX/UI Design", "Figma", "Mobile App"],
+        image: "assets/assits/ui ux Pavix/pavix.png",
+        gallery: [],
+        isLogo: false,
         metrics: [
+          { value: "5+", label: "Core mobile screens" },
           { value: "Figma", label: "Hi-fi UI & flows" },
-          { value: "0 → 1", label: "Brand + App" },
-          { value: "2025", label: "LPU Capstone" },
+          { value: "0 → 1", label: "Brand + Product" },
         ],
         challenge:
-          "Commuters needed a community-driven navigation experience that makes live mapping and real-time hazard reporting effortless without visual clutter.",
+          "Urban commuters needed a community-driven navigation experience for live route updates, waterlogging/hazard photo reporting, and civic cause donations without cluttered menus.",
         solution:
-          "Designed the complete brand identity, logo, and presentation deck in Adobe Photoshop & Illustrator, paired with low-fidelity wireframes and high-fidelity mobile & web UI mockups in Figma.",
+          "Designed the complete brand identity, logo, and presentation deck in Adobe Photoshop & Illustrator alongside clean high-contrast mobile screens in Figma covering route search, live updates, one-tap photo reporting with instant confirmation, and cause donations.",
         deliverables:
-          "Brand Identity, Logo Design, Wireframes, High-Fidelity Figma UI Mockups, Presentation Deck",
+          "Brand Identity, Logo Design, Wireframes, High-Fidelity Mobile UI Mockups, Presentation Deck",
+        liveUrl: "",
+      },
+      {
+        id: "koko-crack",
+        title: "KOKO crack — Chocolate Brand & Packaging",
+        year: "2025",
+        category: "brand",
+        format: "square",
+        tags: ["Packaging", "Brand Identity", "Illustrator"],
+        image:
+          "assets/assits/branding chocolate brand  KOKO crack/b7927f13-88c1-456d-bee9-5c1b498f77ec.png",
+        gallery: [
+          "assets/assits/branding chocolate brand  KOKO crack/Asset 69.png",
+        ],
+        isLogo: false,
+        metrics: [
+          { value: "3", label: "Flavor variants" },
+          { value: "PS + AI", label: "Packaging & logo" },
+          { value: "2025", label: "Brand Identity" },
+        ],
+        challenge:
+          "Create a distinctive artisanal chocolate brand identity and packaging system capable of standing out across Intense Dark 70% Cocoa, Pistachio, and Creamy White Chocolate bars.",
+        solution:
+          "Crafted a custom serif-and-script KOKO crack wordmark integrated with illustrated cocoa pods, paired with a botanical cocoa pattern system and social campaign visuals built around 'The Illusion of Taste'.",
+        deliverables:
+          "Custom Wordmark & Logo, Packaging Wrapper System, Botanical Pattern, Social Campaign Visuals",
+        liveUrl: "",
+      },
+      {
+        id: "rapido-rebrand",
+        title: "Rapido — Visual Identity Rebrand",
+        year: "2025",
+        category: "brand",
+        format: "landscape",
+        tags: ["Rebranding", "Typography", "Logo Design"],
+        image: "assets/assits/re branding rapido/Asset 2@2x.png",
+        gallery: [],
+        isLogo: true,
+        metrics: [
+          { value: "Motion", label: "Speed-line motif" },
+          { value: "Vector", label: "Scalable mark" },
+          { value: "2025", label: "Concept Rebrand" },
+        ],
+        challenge:
+          "Modernize the Rapido mobility wordmark so it communicates speed, urban energy, and instant legibility across helmets, app icons, and outdoor signage.",
+        solution:
+          "Engineered a sharp forward-slanted geometric wordmark accented by kinetic yellow speed trails on the 'R' and an angled road-cone counter inside the 'A'—preserving brand recall while elevating typographic precision.",
+        deliverables:
+          "Wordmark Redesign, Kinetic Brand Accents, Vector Brand Guidelines",
         liveUrl: "",
       },
       {
@@ -52,8 +103,10 @@ window.PortfolioStore = (function () {
         year: "2025",
         category: "systems",
         format: "square",
-        tags: ["Product Concept", "Minimalism", "Illustrator"],
+        tags: ["Product Concept", "Minimalism", "Photoshop"],
         image: "assets/project-2.jpg",
+        gallery: [],
+        isLogo: false,
         metrics: [
           { value: "Auto", label: "Power-cut concept" },
           { value: "PS + AI", label: "Visual renders" },
@@ -75,6 +128,8 @@ window.PortfolioStore = (function () {
         format: "landscape",
         tags: ["Branding", "Visual Identity", "Photoshop"],
         image: "assets/project-3.jpg",
+        gallery: [],
+        isLogo: false,
         metrics: [
           { value: "100%", label: "Client satisfaction" },
           { value: "E2E", label: "Concept to delivery" },
@@ -86,27 +141,6 @@ window.PortfolioStore = (function () {
           "Collaborated directly with clients from initial brief to final delivery, crafting customized brand stationery suites in Adobe Photoshop aligned tightly with each brand's visual language.",
         deliverables:
           "Custom Brand Stationery, Print Layouts, Visual Identity Alignment, Client Handoff",
-        liveUrl: "",
-      },
-      {
-        id: "photography-lpu",
-        title: "Photography & Color Grading",
-        year: "2025",
-        category: "brand",
-        format: "landscape",
-        tags: ["Photography", "Lightroom", "Art Direction"],
-        image: "assets/project-1.jpg",
-        metrics: [
-          { value: "3", label: "Visual genres" },
-          { value: "LR", label: "Color grading" },
-          { value: "2025", label: "LPU Project" },
-        ],
-        challenge:
-          "Capturing cohesive visual narratives across nature, dynamic street scenes, and detailed product photography.",
-        solution:
-          "Executed a multi-genre photography and videography series, applying advanced lighting refinement, composition, and color grading in Adobe Lightroom for editorial-grade presentation.",
-        deliverables:
-          "Nature, Street & Product Photography, Lighting Direction, Adobe Lightroom Color Grading",
         liveUrl: "",
       },
     ],

@@ -213,6 +213,7 @@
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "")}-${Date.now().toString(36)}`;
 
+    const existing = state.projects.find((p) => p.id === id);
     const projectData = {
       id,
       title: projTitle.value.trim(),
@@ -224,6 +225,8 @@
         .map((t) => t.trim())
         .filter(Boolean),
       image: projImage.value.trim() || "assets/project-1.jpg",
+      gallery: existing?.gallery || [],
+      isLogo: existing?.isLogo || false,
       metrics: [
         { value: m1Val.value.trim(), label: m1Lbl.value.trim() },
         { value: m2Val.value.trim(), label: m2Lbl.value.trim() },
@@ -291,7 +294,7 @@
 
   /* 5. Export data.js & Reset */
   exportBtn.addEventListener("click", () => {
-    const content = `window.PortfolioStore = (function () {\n  const STORAGE_KEY = "kuvam_portfolio_data_v2";\n  const DEFAULT_DATA = ${JSON.stringify(
+    const content = `window.PortfolioStore = (function () {\n  const STORAGE_KEY = "kuvam_portfolio_data_v3";\n  const DEFAULT_DATA = ${JSON.stringify(
       state,
       null,
       2

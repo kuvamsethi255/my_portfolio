@@ -740,6 +740,15 @@ main,
   transition: transform 0.7s var(--ease);
 }
 
+.project-image.is-logo {
+  background: #f5f4ef;
+}
+
+.project-image.is-logo img {
+  object-fit: contain;
+  padding: 48px;
+}
+
 .project-card:hover .project-image img {
   transform: scale(1.035);
 }
@@ -1110,6 +1119,24 @@ main,
   object-fit: cover;
   border-radius: 12px;
   border: 1px solid var(--line);
+}
+
+.drawer-cover.is-logo {
+  background: #f5f4ef;
+  object-fit: contain;
+  padding: 36px;
+}
+
+.drawer-gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.drawer-gallery img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .drawer-title {

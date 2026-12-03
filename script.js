@@ -80,13 +80,19 @@
     return html;
   }
 
+  function safeImgSrc(src) {
+    if (!src) return "assets/project-1.jpg";
+    return src.startsWith("data:") || src.startsWith("http") ? src : encodeURI(src);
+  }
+
   function renderProjectCard(project, colSpec, aspect) {
     const tagsHtml = (project.tags || []).map((t) => `<li>${t}</li>`).join("");
+    const logoClass = project.isLogo ? " is-logo" : "";
     return `
       <div class="media-format-cell" style="--media-column: ${colSpec}">
         <article class="project-card" data-category="${project.category}" data-project="${project.id}" data-cursor="View" tabindex="0" role="button" aria-label="View ${project.title} case study">
-          <div class="project-image" data-reveal="true" style="aspect-ratio: ${aspect}">
-            <img src="${project.image}" alt="${project.title}" loading="lazy" />
+          <div class="project-image${logoClass}" data-reveal="true" style="aspect-ratio: ${aspect}">
+            <img src="${safeImgSrc(project.image)}" alt="${project.title}" loading="lazy" />
             ${createMaskHTML()}
             <span class="image-action" aria-hidden="true">
               <span class="image-action-arrow">↗</span>
@@ -333,8 +339,14 @@
         : "Art Direction";
 
     drawerMeta.textContent = `${catLabel} · ${data.year}`;
+    const galleryHtml = (data.gallery || []).length
+      ? `<div class="drawer-block"><h4>Additional Visuals</h4><div class="drawer-gallery">${data.gallery
+          .map((g) => `<img src="${safeImgSrc(g)}" alt="${data.title} asset" loading="lazy" />`)
+          .join("")}</div></div>`
+      : "";
+
     drawerContent.innerHTML = `
-      <img class="drawer-cover" src="${data.image}" alt="${data.title}" />
+      <img class="drawer-cover${data.isLogo ? " is-logo" : ""}" src="${safeImgSrc(data.image)}" alt="${data.title}" />
       <h3 class="drawer-title" id="drawerTitle">${data.title}</h3>
       <div class="drawer-metrics">
         ${(data.metrics || [])
@@ -359,6 +371,7 @@
         <h4>Deliverables</h4>
         <p>${data.deliverables || "—"}</p>
       </div>
+      ${galleryHtml}
       ${
         data.liveUrl
           ? `<a class="button button-blue" href="${data.liveUrl}" target="_blank" rel="noopener noreferrer">Visit Live Project ↗</a>`
