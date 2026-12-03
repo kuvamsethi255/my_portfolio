@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin — Kuvam Sethi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-brand">
+      <span class="brand-mark">Kuvam<em>.</em></span>
+      <span class="mono badge">Studio Admin</span>
+    </div>
+
+    <div class="admin-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="projectsTab" role="tab" aria-selected="true">Projects</button>
+      <button class="tab-btn" data-tab="profileTab" role="tab" aria-selected="false">Profile &amp; Hero</button>
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn btn-outline" id="exportBtn" type="button" title="Download data.js for Netlify deployment">Export data.js</button>
+      <button class="btn btn-outline btn-danger" id="resetBtn" type="button">Reset</button>
+      <a class="btn btn-blue" href="index.html" target="_blank" rel="noopener noreferrer">View Live Site ↗</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- TAB 1: PROJECTS MANAGER -->
+    <section id="projectsTab" class="tab-panel active">
+      <div class="workspace-grid">
+        <!-- Left: Project List -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="mono">Portfolio Work</span>
+              <h2>Your Projects</h2>
+            </div>
+            <button class="btn btn-blue" id="newProjectBtn" type="button">+ Add Project</button>
+          </div>
+          <div class="project-list" id="projectList"></div>
+        </div>
+
+        <!-- Right: Project Editor Form -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="mono" id="editorModeLabel">Edit Project</span>
+              <h2 id="editorHeading">Select or Add a Project</h2>
+            </div>
+          </div>
+
+          <form id="projectForm" class="admin-form">
+            <input type="hidden" id="projId" />
+
+            <div class="form-row">
+              <div class="field">
+                <label for="projTitle">Project Title</label>
+                <input id="projTitle" type="text" required placeholder="e.g. FamCare" />
+              </div>
+              <div class="field">
+                <label for="projYear">Year</label>
+                <input id="projYear" type="text" required placeholder="2025" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="projCategory">Category</label>
+                <select id="projCategory">
+                  <option value="product">UX/UI Design</option>
+                  <option value="systems">Design Systems</option>
+                  <option value="brand">Art Direction</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projFormat">Grid Layout Format</label>
+                <select id="projFormat">
+                  <option value="featured">Featured (Wide 16:9)</option>
+                  <option value="square">Square (1:1)</option>
+                  <option value="landscape">Landscape (16:9)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="projTags">Tags (comma-separated)</label>
+              <input id="projTags" type="text" placeholder="UX/UI Design, Mobile App, User Research" />
+            </div>
+
+            <div class="field">
+              <label for="projImage">Cover Image (URL / Path or Upload below)</label>
+              <div class="image-input-row">
+                <input id="projImage" type="text" placeholder="assets/project-1.jpg" />
+                <label class="btn btn-outline upload-label">
+                  Upload Image
+                  <input id="projImageFile" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+              <div class="image-preview-wrap">
+                <img id="projPreview" src="assets/project-1.jpg" alt="Cover preview" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Impact Metrics (3 Key Stats)</label>
+              <div class="metrics-inputs">
+                <div class="metric-pair">
+                  <input id="m1Val" type="text" placeholder="42%" />
+                  <input id="m1Lbl" type="text" placeholder="Faster logging" />
+                </div>
+                <div class="metric-pair">
+                  <input id="m2Val" type="text" placeholder="4.9★" />
+                  <input id="m2Lbl" type="text" placeholder="Usability score" />
+                </div>
+                <div class="metric-pair">
+                  <input id="m3Val" type="text" placeholder="18+" />
+                  <input id="m3Lbl" type="text" placeholder="Core flows" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="projChallenge">The Challenge</label>
+              <textarea id="projChallenge" rows="3" placeholder="What problem needed solving?"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="projSolution">Approach &amp; Solution</label>
+              <textarea id="projSolution" rows="3" placeholder="How did you design the solution?"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="projDeliverables">Deliverables</label>
+              <input id="projDeliverables" type="text" placeholder="User Research, UI Design, Prototype" />
+            </div>
+
+            <div class="field">
+              <label for="projLiveUrl">Live Project URL (optional)</label>
+              <input id="projLiveUrl" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn-blue" type="submit">Save Project</button>
+              <span class="mono save-hint">Saves immediately to your browser &amp; live preview</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROFILE & HERO COPY -->
+    <section id="profileTab" class="tab-panel">
+      <div class="panel single-panel">
+        <div class="panel-head">
+          <div>
+            <span class="mono">Site Identity</span>
+            <h2>Profile, Hero &amp; Contact</h2>
+          </div>
+        </div>
+
+        <form id="profileForm" class="admin-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="profBrand">Brand Wordmark</label>
+              <input id="profBrand" type="text" required />
+            </div>
+            <div class="field">
+              <label for="profAvailability">Availability Badge</label>
+              <input id="profAvailability" type="text" required />
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="field">
+              <label for="profHero1">Hero Line 1</label>
+              <input id="profHero1" type="text" required />
+            </div>
+            <div class="field">
+              <label for="profHero2Plain">Hero Line 2 (Plain)</label>
+              <input id="profHero2Plain" type="text" required />
+            </div>
+            <div class="field">
+              <label for="profHero2Italic">Hero Line 2 (Italic Accent)</label>
+              <input id="profHero2Italic" type="text" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="profHeroSub">Hero Subtitle</label>
+            <textarea id="profHeroSub" rows="2"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="profAboutStatement">About Statement</label>
+            <textarea id="profAboutStatement" rows="2"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="profAboutCopy">About Bio</label>
+            <textarea id="profAboutCopy" rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="profEmail">Contact Email</label>
+              <input id="profEmail" type="email" required />
+            </div>
+            <div class="field">
+              <label for="profInstagram">Instagram URL</label>
+              <input id="profInstagram" type="url" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="profLinkedin">LinkedIn URL</label>
+              <input id="profLinkedin" type="url" />
+            </div>
+            <div class="field">
+              <label for="profBehance">Behance URL</label>
+              <input id="profBehance" type="url" />
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button class="btn btn-blue" type="submit">Save Profile Settings</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite">Saved</div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
