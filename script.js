@@ -80,19 +80,41 @@
     return html;
   }
 
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function safeImgSrc(src) {
-    if (!src) return "assets/project-1.jpg";
-    return src.startsWith("data:") || src.startsWith("http") ? src : encodeURI(src);
+    if (!src || typeof src !== "string") return "assets/project-1.jpg";
+    const trimmed = src.trim();
+    if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed)) return trimmed;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-zA-Z0-9_.\-/ %@]+$/.test(trimmed) && !trimmed.includes("..")) return encodeURI(trimmed);
+    return "assets/project-1.jpg";
+  }
+
+  function safeExternalUrl(url) {
+    if (!url || typeof url !== "string") return "";
+    return /^https?:\/\//i.test(url.trim()) ? url.trim() : "";
   }
 
   function renderProjectCard(project, colSpec, aspect) {
-    const tagsHtml = (project.tags || []).map((t) => `<li>${t}</li>`).join("");
+    const tagsHtml = (project.tags || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("");
     const logoClass = project.isLogo ? " is-logo" : "";
+    const titleSafe = escapeHtml(project.title);
+    const yearSafe = escapeHtml(project.year);
+    const catSafe = escapeHtml(project.category);
+    const idSafe = escapeHtml(project.id);
     return `
       <div class="media-format-cell" style="--media-column: ${colSpec}">
-        <article class="project-card" data-category="${project.category}" data-project="${project.id}" data-cursor="View" tabindex="0" role="button" aria-label="View ${project.title} case study">
+        <article class="project-card" data-category="${catSafe}" data-project="${idSafe}" data-cursor="View" tabindex="0" role="button" aria-label="View ${titleSafe} case study">
           <div class="project-image${logoClass}" data-reveal="true" style="aspect-ratio: ${aspect}">
-            <img src="${safeImgSrc(project.image)}" alt="${project.title}" loading="lazy" />
+            <img src="${escapeHtml(safeImgSrc(project.image))}" alt="${titleSafe}" loading="lazy" />
             ${createMaskHTML()}
             <span class="image-action" aria-hidden="true">
               <span class="image-action-arrow">↗</span>
@@ -101,8 +123,8 @@
             <ul class="project-tags">${tagsHtml}</ul>
           </div>
           <div class="project-meta">
-            <h3>${project.title} <span class="arrow-glyph" aria-hidden="true">↗</span></h3>
-            <time class="project-year" datetime="${project.year}">${project.year}</time>
+            <h3>${titleSafe} <span class="arrow-glyph" aria-hidden="true">↗</span></h3>
+            <time class="project-year" datetime="${yearSafe}">${yearSafe}</time>
           </div>
         </article>
       </div>
@@ -339,42 +361,44 @@
         : "Art Direction";
 
     drawerMeta.textContent = `${catLabel} · ${data.year}`;
+    const titleSafe = escapeHtml(data.title);
+    const liveSafe = safeExternalUrl(data.liveUrl);
     const galleryHtml = (data.gallery || []).length
       ? `<div class="drawer-block"><h4>Additional Visuals</h4><div class="drawer-gallery">${data.gallery
-          .map((g) => `<img src="${safeImgSrc(g)}" alt="${data.title} asset" loading="lazy" />`)
+          .map((g) => `<img src="${escapeHtml(safeImgSrc(g))}" alt="${titleSafe} asset" loading="lazy" />`)
           .join("")}</div></div>`
       : "";
 
     drawerContent.innerHTML = `
-      <img class="drawer-cover${data.isLogo ? " is-logo" : ""}" src="${safeImgSrc(data.image)}" alt="${data.title}" />
-      <h3 class="drawer-title" id="drawerTitle">${data.title}</h3>
+      <img class="drawer-cover${data.isLogo ? " is-logo" : ""}" src="${escapeHtml(safeImgSrc(data.image))}" alt="${titleSafe}" />
+      <h3 class="drawer-title" id="drawerTitle">${titleSafe}</h3>
       <div class="drawer-metrics">
         ${(data.metrics || [])
           .map(
             (m) => `
           <div class="metric-card">
-            <span class="metric-value">${m.value}</span>
-            <span class="metric-label">${m.label}</span>
+            <span class="metric-value">${escapeHtml(m.value)}</span>
+            <span class="metric-label">${escapeHtml(m.label)}</span>
           </div>`
           )
           .join("")}
       </div>
       <div class="drawer-block">
         <h4>The Challenge</h4>
-        <p>${data.challenge || "—"}</p>
+        <p>${escapeHtml(data.challenge) || "—"}</p>
       </div>
       <div class="drawer-block">
         <h4>Approach &amp; Solution</h4>
-        <p>${data.solution || "—"}</p>
+        <p>${escapeHtml(data.solution) || "—"}</p>
       </div>
       <div class="drawer-block">
         <h4>Deliverables</h4>
-        <p>${data.deliverables || "—"}</p>
+        <p>${escapeHtml(data.deliverables) || "—"}</p>
       </div>
       ${galleryHtml}
       ${
-        data.liveUrl
-          ? `<a class="button button-blue" href="${data.liveUrl}" target="_blank" rel="noopener noreferrer">Visit Live Project ↗</a>`
+        liveSafe
+          ? `<a class="button button-blue" href="${escapeHtml(liveSafe)}" target="_blank" rel="noopener noreferrer">Visit Live Project ↗</a>`
           : ""
       }
     `;
@@ -411,6 +435,9 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && drawerBackdrop?.classList.contains("open")) {
       closeDrawer();
+    }
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+      window.location.href = "admin.html";
     }
   });
 

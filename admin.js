@@ -58,6 +58,24 @@
     });
   });
 
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeImgSrc(src) {
+    if (!src || typeof src !== "string") return "assets/project-1.jpg";
+    const trimmed = src.trim();
+    if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed)) return trimmed;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-zA-Z0-9_.\-/ %@]+$/.test(trimmed) && !trimmed.includes("..")) return encodeURI(trimmed);
+    return "assets/project-1.jpg";
+  }
+
   /* 2. Render Project List */
   function renderList() {
     if (!state.projects.length) {
@@ -68,16 +86,16 @@
     projectListEl.innerHTML = state.projects
       .map(
         (p, idx) => `
-      <div class="project-item ${p.id === selectedId ? "selected" : ""}" data-id="${p.id}">
-        <img src="${p.image}" alt="${p.title}" />
+      <div class="project-item ${p.id === selectedId ? "selected" : ""}" data-id="${escapeHtml(p.id)}">
+        <img src="${escapeHtml(safeImgSrc(p.image))}" alt="${escapeHtml(p.title)}" />
         <div class="project-item-info">
-          <h3>${p.title}</h3>
-          <span class="mono">${p.year} · ${p.format} · ${p.category}</span>
+          <h3>${escapeHtml(p.title)}</h3>
+          <span class="mono">${escapeHtml(p.year)} · ${escapeHtml(p.format)} · ${escapeHtml(p.category)}</span>
         </div>
         <div class="project-item-controls">
           <button type="button" class="icon-btn move-up" data-idx="${idx}" title="Move up" ${idx === 0 ? "disabled" : ""}>↑</button>
           <button type="button" class="icon-btn move-down" data-idx="${idx}" title="Move down" ${idx === state.projects.length - 1 ? "disabled" : ""}>↓</button>
-          <button type="button" class="icon-btn delete" data-id="${p.id}" title="Delete project">✕</button>
+          <button type="button" class="icon-btn delete" data-id="${escapeHtml(p.id)}" title="Delete project">✕</button>
         </div>
       </div>`
       )
@@ -174,12 +192,16 @@
 
   /* Live Preview & Compressed Image Upload */
   projImage.addEventListener("input", () => {
-    if (projImage.value.trim()) projPreview.src = projImage.value.trim();
+    if (projImage.value.trim()) projPreview.src = safeImgSrc(projImage.value.trim());
   });
 
   projImageFile.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) {
+      showToast("Please select a valid image under 10 MB.");
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = (ev) => {
